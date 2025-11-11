@@ -1,0 +1,28 @@
+rules_version = '2.1';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /persons/{personId} {
+      allow read: if true;  // غيّر لو أردت تقييد القراءة
+      allow create, update, delete: if request.auth != null
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if false;
+    }
+
+    // auditLogs: السماح بالإنشاء والقراءة للمشرفين فقط
+    match /auditLogs/{logId} {
+      allow create: if request.auth != null
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+      allow read: if request.auth != null
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+      allow update, delete: if false; // لا تسمح بتعديل السجلات عبر العميل
+    }
+  }
+}

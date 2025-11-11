@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "17078054533",
+    "project_id": "idscannerapp-43005",
+    "storage_bucket": "idscannerapp-43005.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:17078054533:android:d476b6eba9b41e9e2dc3ec",
+        "android_client_info": {
+          "package_name": "com.example.id_scanner_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCMqZ5D86LBEz1bwNO1PWUDmmklxl3W6Hw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
